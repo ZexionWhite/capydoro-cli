@@ -1,34 +1,25 @@
-type TimerStatus = "running" | "paused";
+import type { TimerStatus } from "./types.js";
 
-// Test function
-const onTick = (duration: number) => {
-    console.log(duration);
-}
-
-// Test function
-const onComplete = () => {
-    console.log("Termino")
-}
-
-const createTimer = (duration: number, onTick: (duration: number) => void, onComplete: () => void) => {
+export const createTimer = (duration: number, onTick: (duration: number) => void, onComplete: () => void) => {
 
     let status: TimerStatus = "running";
+    let interval: ReturnType<typeof setInterval>;
 
-    const interval = setInterval(() => {
+    return {
+        promise: new Promise<void>((resolve) => {
+            interval = setInterval(() => {
         if (status === "paused") return;
         duration -= 1;
         onTick(duration);
         if (duration === 0) {
             onComplete();
             clearInterval(interval);
+            resolve();
         }
     }, 1000)
-
-    return {
+        } ),
         stop: () => clearInterval(interval),
         pause: () => status = "paused",
         resume: () => status = "running"
     }
 }
-
-createTimer(25, onTick, onComplete);

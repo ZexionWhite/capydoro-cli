@@ -1,6 +1,6 @@
 import { exec } from "node:child_process";
 
-const notify = (title: string, body: string) => {
+export const notify = (title: string, body: string) => {
 
     switch(process.platform) {
         case "win32":
