@@ -1,8 +1,13 @@
 {
-  "name": "pomodoro-cli",
+  "name": "capydoro-cli",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+
+  "bin": {
+  "orange": "./dist/index.js"
+  },
+  
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

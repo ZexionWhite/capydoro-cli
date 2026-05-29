@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import readline from "node:readline";
 import ora from "ora";
 
@@ -28,7 +29,7 @@ program
   .action(async (opts) => {
     const work = parseInt(opts.work) * 60;
     const breakTime = parseInt(opts.break) * 60;
-    const Cycles = parseInt(opts.cycles);
+    const Cycles = parseInt(opts.cycles) * 2;
 
     for (let i = 0; i < Cycles; i++) {
 
@@ -60,7 +61,7 @@ program
             spinner.stop();
             spinner.clear();
 
-
+            console.clear();
             const startedDate = new Date().toLocaleString();
             const timerWork = createTimer(work, (currentDuration) => renderTick(currentDuration, work, "focus"), () => renderEnd("focus"));
 
@@ -79,12 +80,14 @@ program
 
             process.stdin.off("keypress", handler);
             notify("Focus session completed", "Time for a break!");
+            await new Promise(resolve => setTimeout(resolve, 1500));
         } else { 
             const spinner = ora("Loading...").start();
             await new Promise(resolve => setTimeout(resolve, 1500));
             spinner.stop();
             spinner.clear();
 
+            console.clear();
             const startedDate = new Date().toLocaleString();
             const timerBreak = createTimer(breakTime, (currentDuration) => renderTick(currentDuration, breakTime, "break"), () => renderEnd("break"))
             
@@ -103,6 +106,7 @@ program
 
             process.stdin.off("keypress", handler);
             notify("Break time over", "Time to focus!");
+            await new Promise(resolve => setTimeout(resolve, 1500));
         };
     }
     process.exit(0);
@@ -116,6 +120,7 @@ program
     spinner.stop();
     spinner.clear();
 
+    console.clear();
     const statsObj = getStatsReport();
 
     renderStats(statsObj);
